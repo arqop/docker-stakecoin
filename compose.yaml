@@ -1,12 +1,36 @@
+secrets:
+  stakecoin_rpc_user:
+    environment: STAKECOIN_RPC_USER
+  stakecoin_rpc_password:
+    environment: STAKECOIN_RPC_PASSWORD
+
 services:
   stakecoin:
-    image: ghcr.io/arqop/stakecoin:v1.1.0.1
+    image: ghcr.io/arqop/stakecoin:v1.1.0.1-arqop1
     platform: linux/amd64
     restart: unless-stopped
     stop_grace_period: 2m
     user: "10001:10001"
+    environment:
+      RPC_DAEMON: /usr/local/bin/stakecoind
+      RPC_CONF_FILE: /home/stakecoin/.stakecoin/stakecoin.conf
+    secrets:
+      - source: stakecoin_rpc_user
+        target: rpc_user
+      - source: stakecoin_rpc_password
+        target: rpc_password
     ports:
       - "16814:16814"
     volumes:
       - ./stakecoin-data:/home/stakecoin/.stakecoin
-      - ./stakecoin.conf:/home/stakecoin/.stakecoin/stakecoin.conf:ro
+      - ./stakecoin.conf:/home/stakecoin/.stakecoin/stakecoin.conf:rw
+    networks:
+      stakecoin_rpc_backend:
+        ipv4_address: 10.240.22.2
+
+networks:
+  stakecoin_rpc_backend:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: "10.240.22.0/24"

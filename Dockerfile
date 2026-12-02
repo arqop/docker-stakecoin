@@ -40,9 +40,10 @@ RUN echo /usr/local/lib/stakecoin > /etc/ld.so.conf.d/stakecoin.conf \
     && rm /tmp/stakecoin-libraries
 ENV HOME=/home/stakecoin
 WORKDIR /home/stakecoin
+COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 USER 10001:10001
 VOLUME ["/home/stakecoin/.stakecoin"]
 EXPOSE 16814
 HEALTHCHECK --interval=30s --timeout=10s --start-period=2m --retries=3 CMD stakecoind -datadir=/home/stakecoin/.stakecoin -conf=/home/stakecoin/.stakecoin/stakecoin.conf getblockcount >/dev/null || exit 1
-ENTRYPOINT ["stakecoind"]
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["-datadir=/home/stakecoin/.stakecoin", "-conf=/home/stakecoin/.stakecoin/stakecoin.conf", "-daemon=0", "-printtoconsole"]
