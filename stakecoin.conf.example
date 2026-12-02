@@ -1,0 +1,9 @@
+server=1
+listen=1
+port=16814
+rpcport=16815
+rpcallowip=172.30.208.*
+rpcuser=replace-user
+rpcpassword=replace-with-a-long-random-password
+staking=0
+upnp=0

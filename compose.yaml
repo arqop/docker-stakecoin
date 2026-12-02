@@ -1,0 +1,12 @@
+services:
+  stakecoin:
+    image: ghcr.io/arqop/stakecoin:v1.1.0.1
+    platform: linux/amd64
+    restart: unless-stopped
+    stop_grace_period: 2m
+    user: "10001:10001"
+    ports:
+      - "16814:16814"
+    volumes:
+      - ./stakecoin-data:/home/stakecoin/.stakecoin
+      - ./stakecoin.conf:/home/stakecoin/.stakecoin/stakecoin.conf:ro

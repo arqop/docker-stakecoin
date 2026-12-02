@@ -1,0 +1,9 @@
+.git
+.github
+.dockerignore
+compose.yaml
+README.md
+LICENSE
+stakecoin.conf
+stakecoin.conf.example
+stakecoin-data/
