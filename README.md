@@ -1,5 +1,7 @@
 # ARQOP Stakecoin image
 
+[![Image build](https://github.com/arqop/docker-stakecoin/actions/workflows/publish.yml/badge.svg)](https://github.com/arqop/docker-stakecoin/actions/workflows/publish.yml)
+
 Packages the upstream Stakecoin v1.1.0.1 Linux amd64 daemon binary. It verifies the official archive SHA-256 and supplies the old shared-library ABIs the binary needs; it does not compile Stakecoin source.
 
 - Upstream: <https://github.com/astera33/stakecoin>

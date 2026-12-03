@@ -26,10 +26,19 @@ services:
     networks:
       stakecoin_rpc_backend:
         ipv4_address: 10.240.22.2
+    healthcheck:
+      test: ["CMD", "stakecoind", "-datadir=/home/stakecoin/.stakecoin", "-conf=/home/stakecoin/.stakecoin/stakecoin.conf", "-rpcconnect=10.240.22.2", "getblockcount"]
+      interval: 30s
+      timeout: 60s
+      retries: 10
+      start_period: 30m
+    logging:
+      driver: local
 
 networks:
   stakecoin_rpc_backend:
     driver: bridge
+    enable_ipv6: true
     ipam:
       config:
         - subnet: "10.240.22.0/24"
