@@ -6,7 +6,7 @@ secrets:
 
 services:
   stakecoin:
-    image: ghcr.io/arqop/stakecoin:v1.1.0.1-arqop1
+    image: ghcr.io/arqop/stakecoin:v1.1.0.1-arqop2
     platform: linux/amd64
     restart: unless-stopped
     stop_grace_period: 2m
