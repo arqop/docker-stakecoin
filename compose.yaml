@@ -23,7 +23,6 @@ services:
       - "16814:16814"
     volumes:
       - ./stakecoin-data:/home/stakecoin/.stakecoin
-      - ./stakecoin.conf:/home/stakecoin/.stakecoin/stakecoin.conf:rw
     networks:
       stakecoin_rpc_backend:
         ipv4_address: 10.240.22.2
